@@ -1,0 +1,776 @@
+// pages/TopicsPage.jsx
+import React, { useState, useEffect } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { 
+  useGetTopicsQuery, 
+  useGetStatsQuery, 
+  useGetSearchSuggestionQuery 
+} from '../store/api/topicApiSlice';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Search, Filter, Eye, Clock, BookOpen } from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+
+const TopicsPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('search') || '');
+  const [publishedFilter, setPublishedFilter] = useState(searchParams.get('isPublished') || 'all');
+  const [currentPage, setCurrentPage] = useState(parseInt(searchParams.get('page')) || 1);
+  const limit = 12;
+
+  const { data: topicsData, isLoading, error } = useGetTopicsQuery({
+    search: searchTerm,
+    isPublished: publishedFilter === 'all' ? undefined : publishedFilter === 'true',
+    page: currentPage,
+    limit
+  });
+
+  const { data: stats } = useGetStatsQuery();
+  const { data: suggestions } = useGetSearchSuggestionQuery();
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (searchTerm) params.set('search', searchTerm);
+    if (publishedFilter !== 'all') params.set('isPublished', publishedFilter);
+    if (currentPage > 1) params.set('page', currentPage.toString());
+    setSearchParams(params);
+  }, [searchTerm, publishedFilter, currentPage, setSearchParams]);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    setCurrentPage(1);
+  };
+
+  const handleTopicClick = (slug) => {
+    navigate(`/topics/${slug}`);
+  };
+
+  if (error) {
+    return (
+      <Alert className="mx-4 mt-4">
+        <AlertDescription>
+          Konular yüklenirken bir hata oluştu: {error.message}
+        </AlertDescription>
+      </Alert>
+    );
+  }
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      {/* Header ve İstatistikler */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold mb-4">Konular</h1>
+        
+        {stats && (
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="h-5 w-5 text-blue-500" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Toplam Konu</p>
+                    <p className="text-2xl font-bold">{stats.totalTopics}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-2">
+                  <Eye className="h-5 w-5 text-green-500" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Yayında</p>
+                    <p className="text-2xl font-bold">{stats.publishedTopics}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-5 w-5 text-orange-500" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Taslak</p>
+                    <p className="text-2xl font-bold">{stats.draftTopics}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="p-4">
+                <div className="flex items-center gap-2">
+                  <Eye className="h-5 w-5 text-purple-500" />
+                  <div>
+                    <p className="text-sm text-muted-foreground">Toplam Görüntüleme</p>
+                    <p className="text-2xl font-bold">{stats.totalViews}</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+      </div>
+
+      {/* Arama ve Filtreleme */}
+      <div className="mb-6">
+        <form onSubmit={handleSearch} className="flex gap-4 mb-4">
+          <div className="flex-1">
+            <div className="relative">
+              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Konu ara..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10"
+              />
+            </div>
+          </div>
+          <Select value={publishedFilter} onValueChange={setPublishedFilter}>
+            <SelectTrigger className="w-48">
+              <SelectValue placeholder="Durum filtrele" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Tümü</SelectItem>
+              <SelectItem value="true">Yayında</SelectItem>
+              <SelectItem value="false">Taslak</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button type="submit">
+            <Filter className="h-4 w-4 mr-2" />
+            Filtrele
+          </Button>
+        </form>
+
+        {/* Arama Önerileri */}
+        {suggestions && suggestions.length > 0 && (
+          <div className="flex gap-2 flex-wrap">
+            <span className="text-sm text-muted-foreground">Öneriler:</span>
+            {suggestions.map((suggestion, index) => (
+              <Button
+                key={index}
+                variant="outline"
+                size="sm"
+                onClick={() => setSearchTerm(suggestion)}
+              >
+                {suggestion}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Konu Listesi */}
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Card key={i}>
+              <CardHeader>
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-3 w-1/2" />
+              </CardHeader>
+              <CardContent>
+                <Skeleton className="h-20 w-full mb-4" />
+                <div className="flex gap-2">
+                  <Skeleton className="h-6 w-16" />
+                  <Skeleton className="h-6 w-20" />
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {topicsData?.data?.map((topic) => (
+              <Card 
+                key={topic.id} 
+                className="cursor-pointer hover:shadow-lg transition-shadow"
+                onClick={() => handleTopicClick(topic.slug)}
+              >
+                <CardHeader>
+                  <div className="flex justify-between items-start">
+                    <CardTitle className="text-lg">{topic.title}</CardTitle>
+                    <Badge variant={topic.isPublished ? "default" : "secondary"}>
+                      {topic.isPublished ? "Yayında" : "Taslak"}
+                    </Badge>
+                  </div>
+                  <CardDescription>{topic.subtitle}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
+                    {topic.description}
+                  </p>
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <div className="flex items-center gap-1">
+                      <Eye className="h-4 w-4" />
+                      {topic.viewCount || 0}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      {topic.readingTime || 5} dk
+                    </div>
+                  </div>
+                  {topic.tags && topic.tags.length > 0 && (
+                    <div className="flex gap-2 mt-4 flex-wrap">
+                      {topic.tags.slice(0, 3).map((tag, index) => (
+                        <Badge key={index} variant="outline" className="text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                      {topic.tags.length > 3 && (
+                        <Badge variant="outline" className="text-xs">
+                          +{topic.tags.length - 3}
+                        </Badge>
+                      )}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Sayfalama */}
+          {topicsData?.pagination && (
+            <div className="flex justify-center items-center gap-2 mt-8">
+              <Button
+                variant="outline"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage(currentPage - 1)}
+              >
+                Önceki
+              </Button>
+              
+              <div className="flex gap-1">
+                {Array.from({ length: Math.min(5, topicsData.pagination.totalPages) }, (_, i) => {
+                  const pageNumber = Math.max(1, Math.min(
+                    topicsData.pagination.totalPages - 4,
+                    currentPage - 2
+                  )) + i;
+                  
+                  return (
+                    <Button
+                      key={pageNumber}
+                      variant={currentPage === pageNumber ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setCurrentPage(pageNumber)}
+                    >
+                      {pageNumber}
+                    </Button>
+                  );
+                })}
+              </div>
+
+              <Button
+                variant="outline"
+                disabled={currentPage === topicsData.pagination.totalPages}
+                onClick={() => setCurrentPage(currentPage + 1)}
+              >
+                Sonraki
+              </Button>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  );
+};
+
+export default TopicsPage;
+
+// pages/TopicDetailPage.jsx
+import React, { useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { 
+  useGetTopicBySlugQuery, 
+  useGetRelatedTopicsQuery,
+  useGetPrerequisitesQuery,
+  useGetTopicStatsQuery,
+  useCreateViewMutation 
+} from '../store/api/topicApiSlice';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Separator } from '@/components/ui/separator';
+import { 
+  ArrowLeft, 
+  Eye, 
+  Clock, 
+  BookOpen, 
+  Share2,
+  Heart,
+  MessageCircle,
+  ExternalLink
+} from 'lucide-react';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+
+const TopicDetailPage = () => {
+  const { slug } = useParams();
+  const navigate = useNavigate();
+  
+  const { 
+    data: topic, 
+    isLoading, 
+    error 
+  } = useGetTopicBySlugQuery(slug);
+  
+  const { data: relatedTopics } = useGetRelatedTopicsQuery(
+    topic?.id, 
+    { skip: !topic?.id }
+  );
+  
+  const { data: prerequisites } = useGetPrerequisitesQuery(
+    topic?.id,
+    { skip: !topic?.id }
+  );
+  
+  const { data: stats } = useGetTopicStatsQuery(
+    topic?.id,
+    { skip: !topic?.id }
+  );
+  
+  const [createView] = useCreateViewMutation();
+
+  useEffect(() => {
+    if (topic?.id) {
+      // Görüntülenme sayısını artır
+      createView(topic.id);
+    }
+  }, [topic?.id, createView]);
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <Skeleton className="h-8 w-32 mb-6" />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2">
+            <Skeleton className="h-12 w-3/4 mb-4" />
+            <Skeleton className="h-6 w-1/2 mb-6" />
+            <Skeleton className="h-40 w-full mb-6" />
+            <Skeleton className="h-96 w-full" />
+          </div>
+          <div>
+            <Skeleton className="h-48 w-full mb-6" />
+            <Skeleton className="h-32 w-full" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <Button 
+          variant="ghost" 
+          onClick={() => navigate(-1)}
+          className="mb-6"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Geri Dön
+        </Button>
+        <Alert>
+          <AlertDescription>
+            Konu bulunamadı veya bir hata oluştu: {error.message}
+          </AlertDescription>
+        </Alert>
+      </div>
+    );
+  }
+
+  if (!topic) return null;
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      {/* Geri Dönüş Butonu */}
+      <Button 
+        variant="ghost" 
+        onClick={() => navigate(-1)}
+        className="mb-6"
+      >
+        <ArrowLeft className="h-4 w-4 mr-2" />
+        Konulara Dön
+      </Button>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Ana İçerik */}
+        <div className="lg:col-span-2">
+          <div className="mb-6">
+            <div className="flex items-center gap-2 mb-2">
+              <Badge variant={topic.isPublished ? "default" : "secondary"}>
+                {topic.isPublished ? "Yayında" : "Taslak"}
+              </Badge>
+              {topic.difficulty && (
+                <Badge variant="outline">{topic.difficulty}</Badge>
+              )}
+            </div>
+            
+            <h1 className="text-4xl font-bold mb-2">{topic.title}</h1>
+            
+            {topic.subtitle && (
+              <p className="text-xl text-muted-foreground mb-4">{topic.subtitle}</p>
+            )}
+
+            {/* İstatistikler */}
+            <div className="flex items-center gap-6 text-sm text-muted-foreground mb-6">
+              <div className="flex items-center gap-1">
+                <Eye className="h-4 w-4" />
+                {stats?.viewCount || topic.viewCount || 0} görüntülenme
+              </div>
+              <div className="flex items-center gap-1">
+                <Clock className="h-4 w-4" />
+                {topic.readingTime || 5} dk okuma
+              </div>
+              <div className="flex items-center gap-1">
+                <BookOpen className="h-4 w-4" />
+                {topic.level || 'Başlangıç'} seviye
+              </div>
+            </div>
+
+            {/* Etiketler */}
+            {topic.tags && topic.tags.length > 0 && (
+              <div className="flex gap-2 flex-wrap mb-6">
+                {topic.tags.map((tag, index) => (
+                  <Badge key={index} variant="outline">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            )}
+
+            <Separator className="mb-6" />
+          </div>
+
+          {/* Ana İçerik */}
+          <div className="prose prose-lg max-w-none mb-8">
+            {topic.description && (
+              <div className="bg-muted/50 p-4 rounded-lg mb-6">
+                <p className="text-lg">{topic.description}</p>
+              </div>
+            )}
+            
+            <div 
+              className="content"
+              dangerouslySetInnerHTML={{ __html: topic.content || '<p>İçerik yükleniyor...</p>' }}
+            />
+          </div>
+
+          {/* Eylem Butonları */}
+          <div className="flex items-center gap-4 pt-6 border-t">
+            <Button variant="outline" size="sm">
+              <Heart className="h-4 w-4 mr-2" />
+              Beğen
+            </Button>
+            <Button variant="outline" size="sm">
+              <Share2 className="h-4 w-4 mr-2" />
+              Paylaş
+            </Button>
+            <Button variant="outline" size="sm">
+              <MessageCircle className="h-4 w-4 mr-2" />
+              Yorum Yap
+            </Button>
+          </div>
+        </div>
+
+        {/* Yan Panel */}
+        <div className="space-y-6">
+          {/* Ön Koşullar */}
+          {prerequisites && prerequisites.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">Ön Koşullar</CardTitle>
+                <CardDescription>
+                  Bu konuyu öğrenmeden önce bilmeniz gerekenler
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {prerequisites.map((prereq) => (
+                    <div 
+                      key={prereq.id}
+                      className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50"
+                      onClick={() => navigate(`/topics/${prereq.slug}`)}
+                    >
+                      <div>
+                        <p className="font-medium">{prereq.title}</p>
+                        <p className="text-sm text-muted-foreground">{prereq.difficulty}</p>
+                      </div>
+                      <ExternalLink className="h-4 w-4" />
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* İlgili Konular */}
+          {relatedTopics && relatedTopics.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">İlgili Konular</CardTitle>
+                <CardDescription>
+                  Bu konuyla ilişkili diğer konular
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {relatedTopics.map((related) => (
+                    <div 
+                      key={related.id}
+                      className="flex items-center justify-between p-3 border rounded-lg cursor-pointer hover:bg-muted/50"
+                      onClick={() => navigate(`/topics/${related.slug}`)}
+                    >
+                      <div className="flex-1">
+                        <p className="font-medium line-clamp-2">{related.title}</p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <span className="text-sm text-muted-foreground">
+                            {related.readingTime || 5} dk
+                          </span>
+                          <Badge variant="outline" className="text-xs">
+                            {related.difficulty}
+                          </Badge>
+                        </div>
+                      </div>
+                      <ExternalLink className="h-4 w-4 ml-2" />
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* Konu İstatistikleri */}
+          {stats && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">İstatistikler</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Toplam Görüntülenme</span>
+                    <span className="font-medium">{stats.totalViews}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Bu Ay</span>
+                    <span className="font-medium">{stats.monthlyViews}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Bu Hafta</span>
+                    <span className="font-medium">{stats.weeklyViews}</span>
+                  </div>
+                  <Separator />
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Ortalama Okuma Süresi</span>
+                    <span className="font-medium">{stats.avgReadTime} dk</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default TopicDetailPage;
+
+// pages/admin/TopicManagementPage.jsx
+import React, { useState } from 'react';
+import { 
+  useGetTopicsQuery, 
+  useDeleteTopicMutation,
+  useUpdateTopicStatusMutation 
+} from '../../store/api/topicApiSlice';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Table, 
+  TableBody, 
+  TableCell, 
+  TableHead, 
+  TableHeader, 
+  TableRow 
+} from '@/components/ui/table';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { 
+  Plus, 
+  Search, 
+  MoreHorizontal, 
+  Edit, 
+  Trash2, 
+  Eye,
+  EyeOff 
+} from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
+
+const TopicManagementPage = () => {
+  const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [topicToDelete, setTopicToDelete] = useState(null);
+
+  const { data: topicsData, isLoading } = useGetTopicsQuery({
+    search: searchTerm,
+    page: 1,
+    limit: 50
+  });
+
+  const [deleteTopic] = useDeleteTopicMutation();
+  const [updateTopicStatus] = useUpdateTopicStatusMutation();
+
+  const handleDelete = async (topic) => {
+    try {
+      await deleteTopic(topic.id).unwrap();
+      toast.success(`${topic.title} başarıyla silindi`);
+      setDeleteDialogOpen(false);
+      setTopicToDelete(null);
+    } catch (error) {
+      toast.error('Konu silinirken bir hata oluştu');
+    }
+  };
+
+  const handleStatusToggle = async (topic) => {
+    try {
+      await updateTopicStatus({
+        id: topic.id,
+        isPublished: !topic.isPublished
+      }).unwrap();
+      toast.success(`Konu ${topic.isPublished ? 'yayından kaldırıldı' : 'yayına alındı'}`);
+    } catch (error) {
+      toast.error('Konu durumu güncellenirken bir hata oluştu');
+    }
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <h1 className="text-3xl font-bold">Konu Yönetimi</h1>
+          <p className="text-muted-foreground">Konuları yönetin ve düzenleyin</p>
+        </div>
+        <Button onClick={() => navigate('/admin/topics/new')}>
+          <Plus className="h-4 w-4 mr-2" />
+          Yeni Konu
+        </Button>
+      </div>
+
+      {/* Arama */}
+      <Card className="mb-6">
+        <CardContent className="p-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Konu ara..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Konular Tablosu */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Konular</CardTitle>
+          <CardDescription>
+            Toplam {topicsData?.data?.length || 0} konu
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Başlık</TableHead>
+                <TableHead>Durum</TableHead>
+                <TableHead>Görüntülenme</TableHead>
+                <TableHead>Oluşturma Tarihi</TableHead>
+                <TableHead className="text-right">İşlemler</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {isLoading ? (
+                Array.from({ length: 5 }).map((_, i) => (
+                  <TableRow key={i}>
+                    <TableCell><div className="h-4 bg-muted rounded animate-pulse" /></TableCell>
+                    <TableCell><div className="h-4 bg-muted rounded animate-pulse w-16" /></TableCell>
+                    <TableCell><div className="h-4 bg-muted rounded animate-pulse w-12" /></TableCell>
+                    <TableCell><div className="h-4 bg-muted rounded animate-pulse w-20" /></TableCell>
+                    <TableCell><div className="h-4 bg-muted rounded animate-pulse w-8 ml-auto" /></TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                topicsData?.data?.map((topic) => (
+                  <TableRow key={topic.id}>
+                    <TableCell>
+                      <div>
+                        <p className="font-medium">{topic.title}</p>
+                        <p className="text-sm text-muted-foreground">{topic.subtitle}</p>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={topic.isPublished ? "default" : "secondary"}>
+                        {topic.isPublished ? "Yayında" : "Taslak"}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>{topic.viewCount || 0}</TableCell>
+                    <TableCell>
+                      {new Date(topic.createdAt).toLocaleDateString('tr-TR')}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="sm">
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem
+                            onClick={() => navigate(`/topics/${topic.slug}`)}
+                          >
+                            <Eye className="h-4 w-4 mr-2" />
+                            Görüntüle
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => navigate(`/admin/topics/${topic.id}/edit`)}
+                          >
+                            <Edit className="h-4 w-4 mr-2" />
+                            Düzenle
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => handleStatusToggle(topic)}
+                          >
+                            {topic.isPublished ? (
+                              <>
+                                <EyeOff className="h-4 w-4 mr-2" />
+                                Yayından Kaldır
+                              </>
+                            ) : (
+                              <>
+                                <Eye className="h-4 w-4 mr-2" />

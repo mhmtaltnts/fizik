@@ -1,0 +1,110 @@
+20250207	23:31:54	bbfdc885-e882-45dc-919f-d90e0008993e	Too Many Requests: Too many login attempts from this IP, please try again after a 60 second pause	POST	/	http://localhost:3000
+20250207	23:32:54	858b2bbc-7d08-4791-8c78-5e314d7048a2	Too Many Requests: Too many login attempts from this IP, please try again after a 60 second pause	POST	/	http://localhost:3000
+20250215	23:16:54	be46d591-1892-49dd-a86d-2234cf83411a	Error: Not allowed by CORS	OPTIONS	/auth	http://localhost:5173
+20250215	23:17:33	603f8dc4-8626-4708-8950-de9a7541c03f	Error: Not allowed by CORS	OPTIONS	/auth	http://localhost:5173
+20250215	23:18:46	4b66001a-2f68-4342-abf2-101260faca5c	Error: Not allowed by CORS	OPTIONS	/auth	http://localhost:5173
+20250805	23:48:14	c8d96642-7105-4684-9649-a004ab170eb9	Error: Cannot set headers after they are sent to the client	GET	/users	undefined
+20250805	23:48:34	55f868cb-a254-4cc4-9450-779e1b77c654	Error: Cannot set headers after they are sent to the client	GET	/me	undefined
+20250805	23:51:10	0c65d64f-c172-4c5e-8553-7760925cc7b1	Error: Cannot set headers after they are sent to the client	GET	/auth/login	undefined
+20250805	23:51:40	0685e8bb-4d07-4160-9806-12a4a7582926	Error: Cannot set headers after they are sent to the client	GET	/auth/login	undefined
+20250805	23:52:02	e3553237-a44f-4b0f-8c69-446e13c6fd03	Error: Cannot set headers after they are sent to the client	GET	/auth/login	undefined
+20250805	23:52:08	9b736127-f6ca-4e49-aad3-fd8f22317043	Error: Cannot set headers after they are sent to the client	GET	/auth	undefined
+20250805	23:52:14	44d3b0c6-2e85-4ef6-a6bf-1bf67021871e	Error: Cannot set headers after they are sent to the client	GET	/auth	undefined
+20250805	23:52:16	c6fb4183-ac93-4929-ac8f-46de8bb10c1d	Error: Cannot set headers after they are sent to the client	GET	/auth	undefined
+20250805	23:52:34	56d34334-5ff4-4551-96a2-7bcbd4c14a7c	Error: Cannot set headers after they are sent to the client	GET	/users	undefined
+20250805	23:52:39	519c57e8-d094-4617-8e21-9297588e3d0c	Error: Cannot set headers after they are sent to the client	GET	/.well-known/appspecific/com.chrome.devtools.json	undefined
+20250805	23:52:48	e3d71679-5ccc-44dc-a2d6-68bb0c556a58	Error: Cannot set headers after they are sent to the client	GET	/users	undefined
+20250805	23:52:48	408e747b-e29c-4ed9-a512-989350cdec0d	Error: Cannot set headers after they are sent to the client	GET	/.well-known/appspecific/com.chrome.devtools.json	undefined
+20250805	23:54:23	3bcdfcfb-e076-4e07-8645-3a269a332a10	Error: Cannot set headers after they are sent to the client	GET	/register	undefined
+20250805	23:54:23	bb5061b3-627e-4cda-912d-380d9517433f	Error: Cannot set headers after they are sent to the client	GET	/.well-known/appspecific/com.chrome.devtools.json	undefined
+20250806	00:03:30	eb7f3f06-bab9-4838-b587-8b4631518f17	Error: Cannot set headers after they are sent to the client	GET	/register	undefined
+20250806	00:03:30	8104d5fc-c58b-42f5-b666-6ff03c4b5258	Error: Cannot set headers after they are sent to the client	GET	/.well-known/appspecific/com.chrome.devtools.json	undefined
+20250806	00:06:44	f754e8d8-29ea-48fa-b4a1-6b8719f0f791	Error: Cannot set headers after they are sent to the client	GET	/.well-known/appspecific/com.chrome.devtools.json	undefined
+20250806	00:07:00	699d993a-984c-4382-ac83-725884e35e83	Error: Cannot set headers after they are sent to the client	GET	/.well-known/appspecific/com.chrome.devtools.json	undefined
+20250806	11:59:26	551cb423-2aa4-40de-af34-1a6f30824e2c	Error: Cannot set headers after they are sent to the client	POST	/auth	http://localhost:3000
+20250806	12:03:56	864c64f5-5de1-4371-9b35-203b11503196	Error: Cannot set headers after they are sent to the client	POST	/auth	http://localhost:3000
+20250806	12:05:45	5b16a2f6-7c94-4b24-aed0-4676a6c7effe	Error: Cannot set headers after they are sent to the client	POST	/auth	http://localhost:3000
+20250806	12:07:47	706c8024-f4a8-4fec-88d4-2e7db9116636	Error: Cannot set headers after they are sent to the client	POST	/auth	http://localhost:3000
+20250807	11:52:54	186c2084-b24a-418c-97ba-25139e711933	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:52:54	58656f52-a96f-4489-9da2-3e7184a140f8	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:52:54	f84973ac-0afa-45d9-9061-e7d614008d78	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:52:54	87b3db99-446c-4f23-8f81-f2f8bc78099c	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NjUyMGE4Mzc2NTBhOWU0ZTRkMzMiLCJpYXQiOjE3NTQ1NTU2ODAsImV4cCI6MTc1NDY0MjA4MH0.5aUuGQCy8-QRh4K7cs7ykc-Fr0GafY8Xh76gfdEcbVo	http://localhost:3000
+20250807	11:53:06	9d94edfe-04e5-4988-b57d-0504afe42c0f	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:53:06	55a07fcb-4ea4-41e7-a339-63029868f875	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:53:46	cbed8710-a64d-4461-bdb2-a8a86d4106ff	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:53:46	2625cac8-adbf-4cd5-9c0c-56c9903e39ab	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:54:28	90e39376-1207-4373-9b70-57711afec7e4	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	11:54:28	c70b49f0-b179-4932-b0a8-883b026c50fc	Error: Cannot set headers after they are sent to the client	GET	/auth/verify-email?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ODk0NTdkN2E4Mzc2NTBhOWU0ZTRkMzAiLCJpYXQiOjE3NTQ1NTIyNzksImV4cCI6MTc1NDYzODY3OX0.AmUT9XUdTORbsLAWew9x7T8HNd9cC5vXuEXcmmWKIaI	http://localhost:3000
+20250807	22:46:13	625bcf97-d12c-41ce-a5da-5c5119cdb302	Error: Cannot set headers after they are sent to the client	GET	/upload	http://localhost:3000
+20250808	17:26:07	f65092be-9665-4caa-a853-b961546defcf	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:26:12	b5b639d4-07cf-40df-b9cc-6799e8727203	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:26:35	0c1e67bd-1d95-4edf-b673-c89abe8eb685	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:26:48	2ea71f66-f85e-4f45-a65a-1812761026bb	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:27:33	17600e46-6c7a-4739-b94d-71dbbad6a780	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:27:37	a1f10df0-5de0-4ce2-9bbb-7af3bcc10dec	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:30:40	1174d837-b4cf-4c96-9f91-f9440ca41476	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:36:10	8578696e-8112-495b-917e-1c4784d4d6aa	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250808	17:36:27	b935927e-02a0-4ba9-a609-db69f5586d58	ReferenceError: path is not defined	GET	/api/files	http://localhost:3000
+20250814	20:53:26	6950d865-5da7-45e5-a875-cb09d7b4a646	Error: Topic model not properly initialized	GET	/topics?isPublished=&page=1&limit=10	http://localhost:3000
+20250814	21:20:18	e20ff8c6-9d94-457a-b4c7-a7e52f508059	Error: Not authorized, token failed	POST	/topics	http://localhost:3000
+20250814	21:22:33	8692b97e-fc0c-42d3-826e-7df2ba124d20	Error: Not authorized, token failed	POST	/topics	http://localhost:3000
+20250814	21:23:52	7884bded-750b-4cf5-b36f-01ef83693461	TypeError: Cannot read properties of null (reading 'role')	POST	/topics	http://localhost:3000
+20250814	21:28:33	81bacd5e-629d-41b0-bacc-e38e1a79b805	TypeError: Cannot read properties of null (reading 'role')	POST	/topics	http://localhost:3000
+20250814	21:29:39	d54e100f-8f2e-42bb-a776-57550fdbd60c	TypeError: Cannot read properties of null (reading 'role')	POST	/topics	http://localhost:3000
+20250814	21:31:41	e32fe2d1-14a3-4124-9825-ed6e7a3fed5c	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:31:41	c40dc341-d3c1-43ad-9d2c-88e8e72c203c	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:36:05	e668b1c6-2ef8-4a58-b4da-b0875a61f53e	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:36:05	8749e2e1-3ed7-40e7-a163-7822298b984a	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:37:58	4f1cf61c-bc28-47bc-beae-036febcc9b2d	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:37:58	ab2b2924-5fe4-4b74-9a44-2404390aa515	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:38:29	f2a3f869-3f96-4f9a-bff7-5ffb59271fc9	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:38:29	966714fe-eec8-4535-8a7f-ab0cdc7e3e66	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:41:36	4065c26f-2c93-47d2-b0b2-c55f3b386299	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:41:36	5da414d3-fec4-4080-850c-1582b1de9d4f	Error: User role admin is not authorized to access this route	POST	/topics	http://localhost:3000
+20250814	21:42:01	c4fd1f03-b535-443e-abb5-e6482b22a022	ReferenceError: allowedRoles is not defined	POST	/topics	http://localhost:3000
+20250814	21:43:41	cfa7a806-b1a9-4925-baae-c184fe6da228	ReferenceError: allowedRoles is not defined	POST	/topics	http://localhost:3000
+20250814	21:47:41	416ed155-4023-4423-8198-187ec0dbbf6b	ReferenceError: allowedRoles is not defined	POST	/topics	http://localhost:3000
+20250815	21:54:31	aac1eebb-e25c-4646-85d4-9228e36a2358	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	21:57:30	25144739-b8e6-4495-9283-071d50b1e566	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	21:59:38	e343fd0d-6daa-4a51-855e-7d9cb926a5b7	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:02:45	b444e4bf-214a-4477-ab66-c14c00b3b4a5	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:02:52	cd6bd1f4-151a-4edb-b1fa-a97e376a58f3	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:41:21	859e1306-1ffb-4049-8dbf-29d768983a24	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:42:24	ab5b6b0a-8e59-49ba-83c7-3db74638144e	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:42:46	1e22439f-b2cc-4602-8865-c5653b1b4ad1	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:43:51	0281d868-a84d-4c8f-8102-5b1193687a12	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:46:16	ed32fc06-7848-4498-96de-b0434418b570	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:50:11	117950c6-a626-4ae2-a21f-58386f58e093	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:57:05	4cf342f5-ac4d-413b-8787-9be046965ba1	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:57:29	403513ce-370d-4334-b752-f9de3d5c9ea6	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:58:15	10fa5b04-c2a8-431a-a0e7-e88539e243ca	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:58:28	e2b88edc-bc83-44f9-8ca7-9bea2239b5c6	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:58:59	99439122-a5e9-4ae8-b82b-8e3a2513689c	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	22:59:58	be3bb942-4d54-4955-9f96-ffc1350b95b5	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	23:00:28	11d2c047-99ec-4edf-b3d2-92ba3a476f97	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	23:01:04	e5970e49-e881-4bde-9d22-b10f9ab76e4e	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	23:01:28	ebb9d656-574a-49e0-9923-8170ed2b5068	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	23:02:10	6c4d0d3c-3bbf-4026-8f6c-5d5e6e274e98	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	23:02:26	378431f2-3d3c-48c4-8a4b-ca09736e2f05	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250815	23:03:47	8602535e-ab20-4828-9d22-b4b66777d700	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250816	00:14:29	3cfacd18-0145-442b-988d-cb21a2a06a51	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250816	00:14:34	2613d8a6-4967-4b90-9dad-1f10b7b779cc	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250816	00:14:40	0c6d6e9a-bd06-43fe-bc9b-c29d67497e5f	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250816	00:14:55	b0e23f29-5be9-4682-b9f4-1065f992de5b	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250816	00:15:00	4808a2ba-cd23-44a9-a19c-d5eaf9da88fd	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search-suggestions	http://localhost:3000
+20250817	14:26:17	25af9913-1c8f-4a6d-aef4-ff214a7ffe54	Error: Not authorized, no token	GET	/users	undefined
+20250817	14:26:57	b9c5188b-2528-43b6-b50c-42e3cd05803b	Error: Not authorized, no token	GET	/users	undefined
+20250817	14:26:58	6a610fb8-4254-4372-9e0a-10d76458e8c3	Error: Not authorized, no token	GET	/users	undefined
+20250817	14:27:00	299792c1-6700-4da7-8a8e-ed2f8650303c	Error: Not authorized, no token	GET	/users	undefined
+20250817	14:27:02	c19c79a0-bc8b-412c-89a0-4cf374a022dc	Error: Not authorized, no token	GET	/users	undefined
+20250817	14:27:04	5a34ad10-d7d0-4ef7-b2c1-e925ddaf31df	Error: Not authorized, no token	GET	/users	undefined
+20250817	14:27:07	bba5d472-895b-438e-8fca-1b39a5f256a4	Error: Not authorized, no token	GET	/users	undefined
+20250817	15:04:44	bb7b8167-131b-41c7-b2ae-ea2bd2a71884	Error: Not authorized, no token	GET	/users	undefined
+20250817	15:07:22	2aba5dfb-cc93-4e66-ad9a-cc660d698e08	TypeError: Cannot read properties of undefined (reading 'role')	GET	/users?page=1&limit=10&search=	http://localhost:3000
+20250817	17:35:15	e6300870-fc87-4f1c-9666-f75d30b76661	Error: Not authorized, token failed	GET	/teacher/stats	http://localhost:3000
+20250817	21:20:12	4f877cf8-cc88-4bb0-8e3a-5aafbd1e5c57	Error: Not authorized, token failed	POST	/topics	http://localhost:3000
+20250817	21:29:35	0309702f-54de-4997-9d0e-88382da06a01	Error: Not authorized, token failed	POST	/topics	http://localhost:3000
+20250817	21:47:14	ea0588bc-edeb-4b6d-b580-eeb86488fd33	Error: Not authorized, token failed	POST	/topics	http://localhost:3000
+20250817	22:07:05	cbd9e40b-da01-4e0c-9700-8d8a792412f5	Error: Not authorized, token failed	POST	/topics	http://localhost:3000
+20250818	20:30:38	0874ee1d-193e-4ccc-8609-2b9a80b7b2e9	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search/suggestions?q=elek	undefined
+20250818	20:44:18	0e05fc08-6406-48fd-8dfa-bb123109814a	TypeError: Cannot read properties of undefined (reading 'map')	GET	/topics/search/suggestions?q=elektrik	undefined

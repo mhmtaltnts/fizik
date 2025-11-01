@@ -1,0 +1,576 @@
+// ============================================================================
+// MONGODB SCHEMA MODELLERI (Mongoose ile)
+// ============================================================================
+
+const mongoose = require("mongoose");
+
+// 1. KULLANICI MODELİ
+const userSchema = new mongoose.Schema(
+  {
+    // Temel Bilgiler
+    email: { type: String, required: true, unique: true, lowercase: true },
+    password: { type: String, required: true, minLength: 6 },
+
+    // Profil Bilgileri
+    profile: {
+      firstName: { type: String, required: true },
+      lastName: { type: String, required: true },
+      avatar: { type: String, default: null },
+      dateOfBirth: { type: Date },
+      school: { type: String },
+      grade: { type: Number, min: 9, max: 12 }, // Lise seviyesi
+      city: { type: String },
+      bio: { type: String, maxLength: 300 },
+    },
+
+    // Roller ve İzinler
+    role: {
+      type: String,
+      enum: ["student", "teacher", "admin", "moderator"],
+      default: "student",
+    },
+    isVerified: { type: Boolean, default: false },
+    isActive: { type: Boolean, default: true },
+
+    // Eğitim İlerlemesi
+    progress: {
+      totalXP: { type: Number, default: 0 },
+      level: { type: Number, default: 1 },
+      completedLessons: [
+        { type: mongoose.Schema.Types.ObjectId, ref: "Lesson" },
+      ],
+      completedQuizzes: [{ type: mongoose.Schema.Types.ObjectId, ref: "Quiz" }],
+      achievements: [
+        { type: mongoose.Schema.Types.ObjectId, ref: "Achievement" },
+      ],
+      streak: { type: Number, default: 0 }, // Günlük öğrenme serisi
+      lastActivityDate: { type: Date, default: Date.now },
+    },
+
+    // İstatistikler
+    stats: {
+      totalStudyTime: { type: Number, default: 0 }, // dakika cinsinden
+      averageQuizScore: { type: Number, default: 0 },
+      favoriteTopics: [{ type: String }],
+      weakTopics: [{ type: String }],
+    },
+
+    // Sistem Bilgileri
+    lastLogin: { type: Date },
+    preferences: {
+      notifications: {
+        email: { type: Boolean, default: true },
+        push: { type: Boolean, default: true },
+        reminders: { type: Boolean, default: true },
+      },
+    },
+  },
+  {
+    timestamps: true,
+    toJSON: { virtuals: true },
+    toObject: { virtuals: true },
+  }
+);
+
+// 2. KONU/ÜNİTE MODELİ
+const topicSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    slug: { type: String, required: true, unique: true },
+    description: { type: String, required: true },
+
+    // Hiyerarşi
+    grade: { type: Number, required: true, min: 9, max: 12 },
+    unit: { type: Number, required: true }, // Ünite numarası
+    order: { type: Number, required: true }, // Sıralama
+
+    // İçerik
+    thumbnail: { type: String },
+    difficulty: {
+      type: String,
+      enum: ["easy", "medium", "hard"],
+      default: "medium",
+    },
+    estimatedDuration: { type: Number }, // dakika cinsinden
+
+    // İlişkiler
+    prerequisites: [{ type: mongoose.Schema.Types.ObjectId, ref: "Topic" }],
+    relatedTopics: [{ type: mongoose.Schema.Types.ObjectId, ref: "Topic" }],
+
+    // Etiketler ve Kategoriler
+    tags: [{ type: String }],
+    keywords: [{ type: String }], // Arama için
+
+    // İstatistikler
+    stats: {
+      totalLessons: { type: Number, default: 0 },
+      totalQuizzes: { type: Number, default: 0 },
+      averageCompletion: { type: Number, default: 0 },
+      popularityScore: { type: Number, default: 0 },
+    },
+
+    // Durum
+    isActive: { type: Boolean, default: true },
+    isPublished: { type: Boolean, default: false },
+
+    // Meta Bilgiler
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    lastUpdatedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 3. DERS MODELİ
+const lessonSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    slug: { type: String, required: true, unique: true },
+    description: { type: String, required: true },
+
+    // İlişkiler
+    topic: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Topic",
+      required: true,
+    },
+    order: { type: Number, required: true },
+
+    // İçerik Türleri
+    content: {
+      // Teori
+      theory: {
+        introduction: { type: String },
+        mainContent: { type: String, required: true },
+        summary: { type: String },
+        keyPoints: [{ type: String }],
+      },
+
+      // Medya İçerikleri
+      media: {
+        images: [
+          {
+            url: { type: String },
+            caption: { type: String },
+            alt: { type: String },
+          },
+        ],
+        videos: [
+          {
+            url: { type: String },
+            title: { type: String },
+            duration: { type: Number }, // saniye
+            thumbnail: { type: String },
+          },
+        ],
+        animations: [
+          {
+            url: { type: String },
+            title: { type: String },
+            description: { type: String },
+          },
+        ],
+        simulations: [
+          {
+            url: { type: String },
+            title: { type: String },
+            description: { type: String },
+            interactionLevel: { type: String, enum: ["low", "medium", "high"] },
+          },
+        ],
+      },
+
+      // Formüller ve Denklemler
+      formulas: [
+        {
+          name: { type: String },
+          formula: { type: String }, // LaTeX formatında
+          description: { type: String },
+          variables: [
+            {
+              symbol: { type: String },
+              name: { type: String },
+              unit: { type: String },
+            },
+          ],
+        },
+      ],
+
+      // Örnek Problemler
+      examples: [
+        {
+          title: { type: String },
+          problem: { type: String },
+          solution: { type: String },
+          difficulty: { type: String, enum: ["easy", "medium", "hard"] },
+          steps: [{ type: String }],
+        },
+      ],
+    },
+
+    // Öğrenme Hedefleri
+    learningObjectives: [{ type: String }],
+
+    // Değerlendirme Kriterleri
+    assessmentCriteria: [{ type: String }],
+
+    // Meta Bilgiler
+    difficulty: {
+      type: String,
+      enum: ["easy", "medium", "hard"],
+      default: "medium",
+    },
+    estimatedDuration: { type: Number, required: true }, // dakika
+    xpReward: { type: Number, default: 10 },
+
+    // İstatistikler
+    stats: {
+      viewCount: { type: Number, default: 0 },
+      completionCount: { type: Number, default: 0 },
+      averageRating: { type: Number, default: 0 },
+      averageCompletionTime: { type: Number, default: 0 },
+    },
+
+    // Durum
+    isActive: { type: Boolean, default: true },
+    isPublished: { type: Boolean, default: false },
+
+    // Yazan Kişi
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    lastUpdatedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 4. QUIZ MODELİ
+const quizSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    description: { type: String },
+
+    // İlişkiler
+    topic: { type: mongoose.Schema.Types.ObjectId, ref: "Topic" },
+    lesson: { type: mongoose.Schema.Types.ObjectId, ref: "Lesson" },
+
+    // Quiz Ayarları
+    settings: {
+      timeLimit: { type: Number }, // dakika, null ise sınırsız
+      questionCount: { type: Number, required: true },
+      passingScore: { type: Number, default: 60 }, // yüzde
+      maxAttempts: { type: Number, default: 3 },
+      showCorrectAnswers: { type: Boolean, default: true },
+      randomizeQuestions: { type: Boolean, default: true },
+      randomizeOptions: { type: Boolean, default: true },
+    },
+
+    // Sorular
+    questions: [
+      {
+        type: {
+          type: String,
+          enum: [
+            "multiple-choice",
+            "true-false",
+            "fill-blank",
+            "matching",
+            "calculation",
+          ],
+          required: true,
+        },
+        question: { type: String, required: true },
+
+        // Çoktan Seçmeli için
+        options: [{ type: String }],
+        correctAnswer: mongoose.Schema.Types.Mixed, // String, Number veya Array olabilir
+
+        // Hesaplama Soruları için
+        formula: { type: String }, // LaTeX
+        variables: [
+          {
+            symbol: { type: String },
+            value: { type: Number },
+            unit: { type: String },
+          },
+        ],
+
+        // Açıklama ve İpuçları
+        explanation: { type: String },
+        hint: { type: String },
+        difficulty: {
+          type: String,
+          enum: ["easy", "medium", "hard"],
+          default: "medium",
+        },
+        points: { type: Number, default: 1 },
+
+        // Medya
+        image: { type: String },
+        diagram: { type: String },
+      },
+    ],
+
+    // Meta Bilgiler
+    difficulty: {
+      type: String,
+      enum: ["easy", "medium", "hard"],
+      default: "medium",
+    },
+    xpReward: { type: Number, default: 20 },
+
+    // İstatistikler
+    stats: {
+      attemptCount: { type: Number, default: 0 },
+      averageScore: { type: Number, default: 0 },
+      averageCompletionTime: { type: Number, default: 0 },
+      successRate: { type: Number, default: 0 },
+    },
+
+    // Durum
+    isActive: { type: Boolean, default: true },
+    isPublished: { type: Boolean, default: false },
+
+    // Yazan Kişi
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    lastUpdatedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 5. QUIZ SONUCU MODELİ
+const quizResultSchema = new mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    quiz: { type: mongoose.Schema.Types.ObjectId, ref: "Quiz", required: true },
+
+    // Sonuç Bilgileri
+    score: { type: Number, required: true }, // 0-100 arası
+    totalQuestions: { type: Number, required: true },
+    correctAnswers: { type: Number, required: true },
+
+    // Cevaplar
+    answers: [
+      {
+        questionIndex: { type: Number, required: true },
+        userAnswer: mongoose.Schema.Types.Mixed,
+        correctAnswer: mongoose.Schema.Types.Mixed,
+        isCorrect: { type: Boolean, required: true },
+        points: { type: Number, default: 0 },
+        timeSpent: { type: Number }, // saniye
+      },
+    ],
+
+    // Zaman Bilgileri
+    startTime: { type: Date, required: true },
+    endTime: { type: Date, required: true },
+    totalTime: { type: Number, required: true }, // saniye
+
+    // Başarı Durumu
+    isPassed: { type: Boolean, required: true },
+    attemptNumber: { type: Number, required: true },
+
+    // Ödüller
+    xpEarned: { type: Number, default: 0 },
+
+    // Analiz
+    analysis: {
+      strongAreas: [{ type: String }],
+      weakAreas: [{ type: String }],
+      suggestions: [{ type: String }],
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 6. BAŞARI MODELİ (Achievement)
+const achievementSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    description: { type: String, required: true },
+    icon: { type: String, required: true },
+
+    // Koşullar
+    criteria: {
+      type: {
+        type: String,
+        enum: [
+          "quiz_score",
+          "lesson_complete",
+          "streak",
+          "total_xp",
+          "topic_master",
+        ],
+        required: true,
+      },
+      value: { type: Number, required: true },
+      target: { type: String }, // belirli konu, quiz vb.
+    },
+
+    // Ödüller
+    rewards: {
+      xp: { type: Number, default: 0 },
+      badge: { type: String },
+      title: { type: String },
+    },
+
+    // Kategori
+    category: {
+      type: String,
+      enum: ["beginner", "intermediate", "advanced", "special"],
+      default: "beginner",
+    },
+
+    // Durum
+    isActive: { type: Boolean, default: true },
+    rarity: {
+      type: String,
+      enum: ["common", "rare", "epic", "legendary"],
+      default: "common",
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 7. KULLANICI BAŞARILARI MODELİ
+const userAchievementSchema = new mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    achievement: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Achievement",
+      required: true,
+    },
+    earnedAt: { type: Date, default: Date.now },
+    progress: { type: Number, default: 100 }, // Başarı tamamlanma yüzdesi
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 8. YORUM/DEĞERLENDIRME MODELİ
+const reviewSchema = new mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+
+    // Hedef (ders veya quiz)
+    targetType: { type: String, enum: ["lesson", "quiz"], required: true },
+    targetId: { type: mongoose.Schema.Types.ObjectId, required: true },
+
+    // Değerlendirme
+    rating: { type: Number, min: 1, max: 5, required: true },
+    comment: { type: String, maxLength: 500 },
+
+    // Yararlılık Oylama
+    helpfulVotes: { type: Number, default: 0 },
+    totalVotes: { type: Number, default: 0 },
+
+    // Durum
+    isApproved: { type: Boolean, default: false },
+    isReported: { type: Boolean, default: false },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 9. ÖĞRENME YOLU MODELİ (Learning Path)
+const learningPathSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    description: { type: String, required: true },
+    thumbnail: { type: String },
+
+    // Seviye ve Kategori
+    grade: { type: Number, required: true },
+    difficulty: {
+      type: String,
+      enum: ["beginner", "intermediate", "advanced"],
+    },
+
+    // Yol Haritası
+    steps: [
+      {
+        type: {
+          type: String,
+          enum: ["lesson", "quiz", "topic"],
+          required: true,
+        },
+        resourceId: { type: mongoose.Schema.Types.ObjectId, required: true },
+        order: { type: Number, required: true },
+        isOptional: { type: Boolean, default: false },
+        estimatedDuration: { type: Number }, // dakika
+      },
+    ],
+
+    // Meta Bilgiler
+    totalDuration: { type: Number }, // dakika
+    totalXP: { type: Number, default: 0 },
+    completionRate: { type: Number, default: 0 },
+
+    // İstatistikler
+    stats: {
+      enrolledUsers: { type: Number, default: 0 },
+      completedUsers: { type: Number, default: 0 },
+      averageRating: { type: Number, default: 0 },
+    },
+
+    // Durum
+    isActive: { type: Boolean, default: true },
+    isPublished: { type: Boolean, default: false },
+
+    // Yaratıcı
+    createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+// 10. GÜNLÜK AKTİVİTE MODELİ
+const dailyActivitySchema = new mongoose.Schema(
+  {
+    user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+    date: { type: Date, required: true },
+
+    // Aktivite Detayları
+    activities: [
+      {
+        type: {
+          type: String,
+          enum: [
+            "lesson_view",
+            "lesson_complete",
+            "quiz_attempt",
+            "quiz_complete",
+          ],
+          required: true,
+        },
+        resourceId: { type: mongoose.Schema.Types.ObjectId, required: true },
+        duration: { type: Number }, // dakika
+        xpEarned: { type: Number, default: 0 },
+        timestamp: { type: Date, default: Date.now },
+      },
+    ],
+
+    // Günlük Özet
+    summary: {
+      totalStudyTime: { type: Number, default: 0 }, // dakika
+      lessonsCompleted: { type: Number, default: 0 },
+      quizzesCompleted: { type: Number, default: 0 },
+      totalXP: { type: Number, default: 0 },
+      streak: { type: Number, default: 0 },
+    },
+  },
+  {
+    timestamps: true,
+  }
+);

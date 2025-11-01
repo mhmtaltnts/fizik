@@ -1,0 +1,8 @@
+server/.env
+server1/.env
+server/.env.example
+server1/.env.example
+server/node_modules/
+server1/node_modules/
+client/node_modules/
+node_modules

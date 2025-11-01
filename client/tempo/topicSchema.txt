@@ -1,0 +1,41 @@
+const topicSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  slug: { type: String, required: true, unique: true },
+  description: { type: String, required: true },
+  
+  // Hiyerarşi
+  grade: { type: Number, required: true, min: 9, max: 12 },
+  unit: { type: Number, required: true }, // Ünite numarası
+  order: { type: Number, required: true }, // Sıralama
+  
+  // İçerik
+  thumbnail: { type: String },
+  difficulty: { type: String, enum: ['easy', 'medium', 'hard'], default: 'medium' },
+  estimatedDuration: { type: Number }, // dakika cinsinden
+  
+  // İlişkiler
+  prerequisites: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Topic' }],
+  relatedTopics: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Topic' }],
+  
+  // Etiketler ve Kategoriler
+  tags: [{ type: String }],
+  keywords: [{ type: String }], // Arama için
+  
+  // İstatistikler
+  stats: {
+    totalLessons: { type: Number, default: 0 },
+    totalQuizzes: { type: Number, default: 0 },
+    averageCompletion: { type: Number, default: 0 },
+    popularityScore: { type: Number, default: 0 }
+  },
+  
+  // Durum
+  isActive: { type: Boolean, default: true },
+  isPublished: { type: Boolean, default: false },
+  
+  // Meta Bilgiler
+  createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  lastUpdatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
+}, {
+  timestamps: true
+});
